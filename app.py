@@ -200,14 +200,70 @@ PAGE = r"""<!doctype html>
     @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;gap:20px;padding-top:55px}.hero .actions{justify-content:center}.hero .lead{margin-left:auto;margin-right:auto}.hero-visual{min-height:390px;grid-row:1}.photo-frame{width:min(310px,78%)}.hero-note{margin-top:20px}.chip-book{right:4%}.chip-star{left:4%}}
     @media(max-width:480px){.hero-visual{min-height:340px}.photo-frame{width:75%}.photo-caption{bottom:0}.float-chip{font-size:10px;padding:8px 11px}.hero h1{font-size:35px}}
 
+
+    /* Colorful premium experience */
+    :root{scroll-behavior:smooth}
+    body{background-image:radial-gradient(ellipse at 12% 8%,#8b5cf61b,transparent 30%),radial-gradient(ellipse at 88% 28%,#22d3ee16,transparent 27%),radial-gradient(ellipse at 50% 85%,#f59e0b10,transparent 32%)}
+    .bg-glow{pointer-events:none;opacity:.55}
+    .reading-progress{position:fixed;top:0;right:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#8b5cf6,#22d3ee,#fbbf24);box-shadow:0 0 12px #22d3ee88;transition:width .08s linear}
+    .nav{position:sticky;top:12px;z-index:50;margin-top:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(22px);box-shadow:0 12px 42px #0002}
+    .brand{display:flex;align-items:center;gap:5px}
+    .brand:before{content:"✦";font-size:15px;color:#fbbf24}
+    .nav-links a{padding:9px 12px;border-radius:12px;transition:.25s}
+    .nav-links a:hover,.nav-links a.active{background:linear-gradient(120deg,#8b5cf622,#22d3ee22);color:var(--b)}
+    .theme{transition:transform .3s,background .3s}.theme:hover{transform:rotate(25deg) scale(1.08)}
+    .hero{isolation:isolate}
+    .hero:after{content:"✦  ·  ✧  ·  ✦";position:absolute;top:8%;left:8%;font-size:28px;letter-spacing:12px;color:#fbbf2488;z-index:-1;animation:twinkle 3.5s ease-in-out infinite}
+    @keyframes twinkle{50%{opacity:.25;transform:translateY(-9px)}}
+    .hero-copy{animation:heroEnter .8s cubic-bezier(.2,.8,.2,1) both}
+    .hero-visual{animation:heroEnter 1s .12s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes heroEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .photo-frame{border:1px solid #ffffff88}
+    .photo-frame:after{content:"";position:absolute;inset:15px;border:1px solid #ffffff55;border-radius:23px;pointer-events:none}
+    .grade-pill{box-shadow:0 8px 24px #8b5cf622}
+    .btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .btn:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,#ffffff55,transparent);transition:transform .65s}
+    .btn:hover:before{transform:translateX(120%)}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0003}
+    section{scroll-margin-top:105px}
+    .section-head h2{letter-spacing:-.7px}
+    .card{backdrop-filter:blur(10px)}
+    .discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .discovery-card{position:relative;overflow:hidden;min-height:265px;padding:24px;border:1px solid var(--line);border-radius:25px;background:var(--panel);box-shadow:var(--shadow);transition:transform .35s,border-color .35s,box-shadow .35s}
+    .discovery-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-75px;top:-80px;background:var(--glow);filter:blur(4px);opacity:.7;transition:transform .5s}
+    .discovery-card:hover{transform:translateY(-9px) rotate(-.5deg);border-color:#ffffff66;box-shadow:0 24px 55px #0003}
+    .discovery-card:hover:before{transform:scale(1.35)}
+    .discover-sun{--glow:#fbbf2455}.discover-ocean{--glow:#22d3ee55}.discover-candy{--glow:#c084fc55}
+    .discovery-art{position:relative;font-size:43px;margin-bottom:17px;filter:drop-shadow(0 8px 12px #0002);animation:artBob 4s ease-in-out infinite}
+    .discovery-card:nth-child(2) .discovery-art{animation-delay:.7s}.discovery-card:nth-child(3) .discovery-art{animation-delay:1.4s}
+    @keyframes artBob{50%{transform:translateY(-7px) rotate(5deg)}}
+    .discovery-label{font-size:10px;letter-spacing:1px;color:var(--b);font-weight:900}
+    .discovery-card h3{font-size:19px;margin:7px 0}
+    .discovery-card p{font-size:12px;line-height:2;color:var(--muted);max-width:270px}
+    .discovery-foot{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:99px;background:#8b5cf61c;font-size:10px;font-weight:800}
+    .kind-note{display:flex;align-items:center;gap:14px;margin-top:18px;padding:17px 20px;border:1px solid #fbbf2433;border-radius:19px;background:linear-gradient(100deg,#fbbf2414,#8b5cf611)}
+    .kind-note>span{font-size:29px}.kind-note strong{font-size:13px}.kind-note p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .stats{gap:15px}.stat{border-radius:19px;background:linear-gradient(145deg,var(--panel),#8b5cf610)}
+    .skill{border:1px solid var(--line);background:var(--panel);box-shadow:0 7px 22px #0001}
+    .project{border-radius:23px}
+    .project-icon{transition:transform .3s}.project:hover .project-icon{transform:rotate(-8deg) scale(1.1)}
+    .contact-grid .card{border-radius:24px}
+    input,textarea{border-radius:15px!important}
+    input:focus,textarea:focus{outline:none;border-color:#8b5cf6!important;box-shadow:0 0 0 4px #8b5cf622}
+    footer{position:relative}
+    footer:before{content:"✦  ✧  ✦";display:block;color:#fbbf24;font-size:17px;letter-spacing:9px;margin-bottom:9px}
+    .to-top{backdrop-filter:blur(12px)}
+    @media(max-width:760px){.discovery-grid{grid-template-columns:1fr}.discovery-card{min-height:220px}.nav{top:5px}.nav-links{gap:2px;flex-wrap:wrap;justify-content:center}.nav-links a{font-size:10px;padding:7px 8px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
   </style>
 </head>
 <body>
-<div class="bg-glow"></div>
+<div class="reading-progress" id="readingProgress"></div><div class="bg-glow"></div>
 <header class="nav">
   <a class="brand" href="#home">MK<span>.</span></a>
   <nav class="nav-links" aria-label="ناوبری">
-    <a href="#about">درباره من</a><a href="#skills">علاقه‌مندی‌ها</a><a href="#projects">سرگرمی‌ها</a><a href="#contact">تماس</a>
+    <a href="#about">درباره من</a><a href="#skills">علاقه‌مندی‌ها</a><a href="#projects">سرگرمی‌ها</a><a href="#discover">کشف و یادگیری</a><a href="#contact">تماس</a>
   </nav>
   <button class="theme" id="themeToggle" aria-label="تغییر پوسته">☼</button>
 </header>
@@ -255,8 +311,18 @@ PAGE = r"""<!doctype html>
     {% endfor %}</div>
   </section>
 
+  <section id="discover" class="reveal">
+    <div class="section-head"><div class="kicker">04 / LITTLE DISCOVERIES</div><h2>ایستگاه کشف و یادگیری</h2><p class="section-desc">هر روز می‌شود یک چیز تازه کشف کرد!</p></div>
+    <div class="discovery-grid">
+      <article class="discovery-card discover-sun"><div class="discovery-art">🌞</div><div class="discovery-label">کنجکاوی روزانه</div><h3>یک سؤال تازه</h3><p>اگر چیزی برایت جالب شد، درباره‌اش سؤال بپرس و جوابش را پیدا کن.</p><span class="discovery-foot">فکر کن · بپرس · کشف کن</span></article>
+      <article class="discovery-card discover-ocean"><div class="discovery-art">🪐</div><div class="discovery-label">سفر به دانایی</div><h3>دنیای شگفت‌انگیز</h3><p>از کتاب‌ها، طبیعت و آسمان پرستاره چیزهای تازه یاد بگیر.</p><span class="discovery-foot">بخوان · ببین · یاد بگیر</span></article>
+      <article class="discovery-card discover-candy"><div class="discovery-art">🧩</div><div class="discovery-label">بازی فکری</div><h3>ذهن خلاق</h3><p>با معماها و بازی‌های فکری، راه‌حل‌های تازه پیدا کن.</p><span class="discovery-foot">بازی کن · تلاش کن · موفق شو</span></article>
+    </div>
+    <div class="kind-note"><span>💡</span><div><strong>یادت نره!</strong><p>اشتباه کردن بخشی از یاد گرفتنه؛ مهم اینه که دوباره تلاش کنی.</p></div></div>
+  </section>
+
   <section id="contact" class="reveal">
-    <div class="section-head"><div class="kicker">04 / SAY HELLO</div><h2>در تماس باشیم</h2><p class="section-desc">برای محمد پیام بفرست</p></div>
+    <div class="section-head"><div class="kicker">05 / SAY HELLO</div><h2>در تماس باشیم</h2><p class="section-desc">برای محمد پیام بفرست</p></div>
     <div class="contact-grid">
       <div class="card"><h3>سلام دوست من! 👋</h3><p class="contact-note">اگر دوست داری چیزی به محمد بگویی، پیامت را در کادر روبه‌رو بنویس. پیامت اینجا برای محمد نگهداری می‌شود.</p><div class="contact-note">✉️ منتظر پیام قشنگت هستم!</div></div>
       <div class="card">
@@ -273,13 +339,13 @@ PAGE = r"""<!doctype html>
 <footer>© {{ year }} — با کلی ذوق و لبخند، برای دنیای محمد مهدی ❤️</footer>
 <button class="to-top" id="toTop" aria-label="بازگشت به بالا">↑</button>
 <script>
-  const root=document.documentElement, toggle=document.getElementById('themeToggle'), topBtn=document.getElementById('toTop');
+  const root=document.documentElement, toggle=document.getElementById('themeToggle'), topBtn=document.getElementById('toTop'), progress=document.getElementById('readingProgress');
   const saved=localStorage.getItem('mk-theme'); if(saved) root.dataset.theme=saved;
   toggle.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('mk-theme',root.dataset.theme)});
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   const sections=[...document.querySelectorAll('main section[id]')], links=[...document.querySelectorAll('.nav-links a')];
-  const updateScroll=()=>{topBtn.classList.toggle('show',window.scrollY>450);let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))};
+  const updateScroll=()=>{topBtn.classList.toggle('show',window.scrollY>450);const maxScroll=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(maxScroll>0?(window.scrollY/maxScroll*100):0)+'%';let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))};
   window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
   topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
